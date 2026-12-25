@@ -28,10 +28,8 @@
       --border: rgba(106, 176, 76, 0.25);
       --red: #e06d3b;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg);
@@ -40,12 +38,10 @@
       overflow-x: hidden;
       transition: background 1.2s ease;
     }
-
     body.time-dawn { background: linear-gradient(180deg, #2a1f3d 0%, #4a2d3d 40%, #142c20 100%); }
     body.time-day { background: linear-gradient(180deg, #123a2a 0%, #142c20 60%, #0d1f17 100%); }
     body.time-dusk { background: linear-gradient(180deg, #3d1f2a 0%, #5a2d2d 40%, #142c20 100%); }
     body.time-night { background: linear-gradient(180deg, #0a0a18 0%, #0d1f17 60%, #070f0b 100%); }
-
     .sky-glow {
       position: fixed;
       top: -20%; left: 50%;
@@ -61,9 +57,7 @@
     body.time-day .sky-glow { background: radial-gradient(ellipse at center, rgba(106,176,76,0.35), transparent 70%); }
     body.time-dusk .sky-glow { background: radial-gradient(ellipse at center, rgba(224,109,59,0.5), transparent 70%); }
     body.time-night .sky-glow { background: radial-gradient(ellipse at center, rgba(60,60,120,0.5), transparent 70%); }
-
     .container { width: min(1180px, 92%); margin: 0 auto; position: relative; z-index: 1; }
-
     .time-bar {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 0; font-size: 13px; color: var(--muted);
@@ -82,7 +76,6 @@
     .time-day .time-badge .dot { background: #6ab04c; box-shadow: 0 0 10px #6ab04c; }
     .time-dusk .time-badge .dot { background: #e06d3b; box-shadow: 0 0 10px #e06d3b; }
     .time-night .time-badge .dot { background: #8f9fff; box-shadow: 0 0 10px #8f9fff; }
-
     header {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(14px);
@@ -110,7 +103,6 @@
       color: var(--text);
     }
     .brand-name span { color: var(--leaf); }
-
     .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-links a {
       color: var(--muted); text-decoration: none;
@@ -119,7 +111,6 @@
       transition: 0.2s;
     }
     .nav-links a:hover { color: var(--leaf); background: rgba(106,176,76,0.1); }
-
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
       gap: 8px; padding: 11px 18px;
@@ -139,7 +130,6 @@
       border: 1px solid rgba(106,176,76,0.4);
     }
     .btn-outline:hover { background: rgba(106,176,76,0.18); }
-
     .hero {
       text-align: center;
       padding: 60px 0 40px;
@@ -157,7 +147,6 @@
       color: var(--muted); font-size: 17px; line-height: 1.6;
     }
     .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-
     section { padding: 44px 0; }
     .section-head {
       display: flex; align-items: flex-end; justify-content: space-between;
@@ -169,7 +158,6 @@
       color: var(--text);
     }
     .section-head p { color: var(--muted); font-size: 14px; margin-top: 4px; }
-
     .weather-box {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
@@ -187,7 +175,6 @@
     .weather-item .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .weather-item .value { font-size: 22px; font-weight: 700; color: var(--text); margin-top: 4px; }
     .weather-note { color: var(--muted); font-size: 13px; margin-top: 10px; text-align: center; grid-column: 1 / -1; }
-
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
     .filter-btn {
       background: rgba(255,255,255,0.04);
@@ -202,7 +189,6 @@
       border-color: var(--leaf);
       box-shadow: 0 0 16px rgba(106,176,76,0.35);
     }
-
     .fish-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -223,33 +209,33 @@
       border-color: var(--leaf);
       box-shadow: 0 10px 30px rgba(106,176,76,0.16);
     }
-    .fish-card.red-book {
-      border-color: rgba(224,109,59,0.5);
-    }
+    .fish-card.red-book { border-color: rgba(224,109,59,0.5); }
     .fish-photo {
-      height: 140px;
+      height: 170px;
       display: grid; place-items: center;
       background: linear-gradient(135deg, rgba(42,127,143,0.4), rgba(106,176,76,0.2));
       font-size: 60px;
       position: relative;
+      overflow: hidden;
     }
     .fish-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .fish-photo .emoji-fallback { font-size: 60px; }
     .red-badge {
       position: absolute;
       top: 10px; right: 10px;
       font-size: 10px;
       padding: 4px 8px;
       border-radius: 6px;
-      background: rgba(224,109,59,0.9);
+      background: rgba(224,109,59,0.95);
       color: #fff;
       font-weight: 700;
       letter-spacing: 0.05em;
+      z-index: 2;
     }
     .fish-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .fish-name { font-size: 18px; font-weight: 700; color: var(--text); }
     .fish-region { font-size: 12px; color: var(--leaf); text-transform: uppercase; letter-spacing: 0.06em; }
     .fish-brief { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
-
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 200;
       background: rgba(5, 12, 8, 0.85);
@@ -273,8 +259,20 @@
       position: absolute; top: 12px; right: 16px;
       background: none; border: none;
       color: var(--muted); font-size: 28px; cursor: pointer;
+      z-index: 3;
     }
     .modal-close:hover { color: var(--leaf); }
+    .modal-photo {
+      width: 100%;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(42,127,143,0.4), rgba(106,176,76,0.2));
+      display: grid; place-items: center;
+      font-size: 80px;
+    }
+    .modal-photo img { width: 100%; height: 100%; object-fit: cover; }
     .modal h3 {
       font-family: 'Marck Script', cursive;
       font-size: 34px; margin-bottom: 6px;
@@ -282,7 +280,6 @@
     .modal .fish-region { margin-bottom: 14px; }
     .modal p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
     .modal p b { color: var(--text); }
-
     .tech-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
@@ -296,7 +293,6 @@
     .tech-card h3 { font-size: 17px; margin-bottom: 8px; color: var(--leaf); }
     .tech-card ol { padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
     .tech-card ol li { margin-bottom: 4px; }
-
     .bot-box {
       display: grid; grid-template-columns: 1fr 1.2fr;
       gap: 20px;
@@ -334,7 +330,6 @@
     }
     .bot-answer h4 { color: var(--leaf); margin-bottom: 8px; font-size: 16px; }
     .bot-answer .placeholder { color: var(--muted); font-style: italic; }
-
     #map { height: 420px; border-radius: 18px; border: 1px solid var(--border); overflow: hidden; }
     .leaflet-container { background: #0f2a1e; }
     .map-controls { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -363,7 +358,6 @@
     .spot-item .spot-coords { color: var(--muted); font-size: 12px; }
     .spot-item button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; }
     .spot-item button:hover { color: var(--red); }
-
     .catch-stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -379,7 +373,6 @@
     }
     .stat-item .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .stat-item .stat-value { font-size: 24px; font-weight: 700; color: var(--leaf); margin-top: 4px; }
-
     .catch-form {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px; margin-bottom: 16px;
@@ -410,8 +403,6 @@
     .catch-item button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; }
     .catch-item button:hover { color: var(--red); }
     .empty-note { color: var(--muted); font-size: 14px; font-style: italic; padding: 10px 0; }
-
-    /* Календарь клёва */
     .calendar-wrap { overflow-x: auto; }
     .bite-table {
       width: 100%;
@@ -458,8 +449,6 @@
       border-color: var(--sun);
       box-shadow: 0 0 12px rgba(247,183,51,0.6);
     }
-
-    /* Правила */
     .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .rule-card {
       background: var(--card);
@@ -472,7 +461,6 @@
     .rule-card ul li { margin-bottom: 4px; }
     .rule-card.warning { border-color: rgba(224,109,59,0.5); }
     .rule-card.warning h3 { color: var(--red); }
-
     footer {
       margin-top: 30px; padding: 28px 0;
       border-top: 1px solid var(--border);
@@ -480,7 +468,6 @@
       text-align: center;
     }
     footer a { color: var(--leaf); text-decoration: none; }
-
     @media (max-width: 820px) {
       .nav-links { display: none; }
       .bot-box { grid-template-columns: 1fr; }
@@ -648,6 +635,7 @@
 <div class="modal-backdrop" id="fishModal">
   <div class="modal">
     <button class="modal-close" onclick="closeFishModal()">×</button>
+    <div class="modal-photo" id="modalFishPhoto"></div>
     <h3 id="modalFishName"></h3>
     <div class="fish-region" id="modalFishRegion"></div>
     <div id="modalFishBody"></div>
@@ -684,7 +672,7 @@
 
   const FISHES = [
     {
-      name: 'Карась', emoji: '🐟', regions: ['center', 'siberia', 'ural', 'south'],
+      name: 'Карась', emoji: '🐟', img: 'karas.jpg', regions: ['center', 'siberia', 'ural', 'south'],
       biteMonths: [5,6,7,8,9,10],
       brief: 'Золотистый и серебряный карась. Неприхотлив, любит илистые водоёмы.',
       detail: `
@@ -695,7 +683,7 @@
       `
     },
     {
-      name: 'Трегуб', emoji: '🐠', regions: ['fareast'],
+      name: 'Трегуб', emoji: '🐠', img: 'tregub.jpg', regions: ['fareast'],
       biteMonths: [5,6,7,8,9,10],
       brief: 'Морская рыба Дальнего Востока. Три спинных плавника, любит каменистое дно.',
       detail: `
@@ -706,7 +694,7 @@
       `
     },
     {
-      name: 'Чебак', emoji: '🐟', regions: ['siberia', 'ural', 'fareast'],
+      name: 'Чебак', emoji: '🐟', img: 'chebak.jpg', regions: ['siberia', 'ural', 'fareast'],
       biteMonths: [1,2,3,4,5,6,7,8,9,10,11,12],
       brief: 'Сибирская плотва. Стайная рыба, клюёт почти круглый год.',
       detail: `
@@ -717,7 +705,7 @@
       `
     },
     {
-      name: 'Гольян', emoji: '🐟', regions: ['siberia', 'fareast', 'ural'],
+      name: 'Гольян', emoji: '🐟', img: 'golyan.jpg', regions: ['siberia', 'fareast', 'ural'],
       biteMonths: [4,5,6,7,8,9,10],
       brief: 'Мелкая стайная рыбка холодных ручьёв и рек.',
       detail: `
@@ -728,7 +716,7 @@
       `
     },
     {
-      name: 'Горчак', emoji: '🐟', regions: ['fareast', 'siberia', 'center', 'south'],
+      name: 'Горчак', emoji: '🐟', img: 'gorchak.jpg', regions: ['fareast', 'siberia', 'center', 'south'],
       biteMonths: [6,7,8],
       brief: 'Мелкая рыбка семейства карповых. Любит спокойную воду и заиленные участки.',
       detail: `
@@ -739,7 +727,7 @@
       `
     },
     {
-      name: 'Пескарь', emoji: '🐟', regions: ['center', 'ural', 'siberia', 'fareast'],
+      name: 'Пескарь', emoji: '🐟', img: 'peskar.jpg', regions: ['center', 'ural', 'siberia', 'fareast'],
       biteMonths: [4,5,6,7,8,9,10],
       brief: 'Донная рыбка чистых рек с песчаным дном.',
       detail: `
@@ -750,7 +738,7 @@
       `
     },
     {
-      name: 'Щука', emoji: '🦈', regions: ['center', 'siberia', 'ural', 'north', 'fareast', 'south'],
+      name: 'Щука', emoji: '🦈', img: 'shchuka.jpg', regions: ['center', 'siberia', 'ural', 'north', 'fareast', 'south'],
       biteMonths: [1,2,3,4,5,9,10,11,12],
       brief: 'Хищник. Засады у травы и коряг, резкие броски.',
       detail: `
@@ -761,7 +749,7 @@
       `
     },
     {
-      name: 'Сом', emoji: '🐋', regions: ['south', 'center', 'ural', 'fareast'],
+      name: 'Сом', emoji: '🐋', img: 'som.jpg', regions: ['south', 'center', 'ural', 'fareast'],
       biteMonths: [6,7,8],
       brief: 'Крупный ночной хищник. Любит ямы и коряги.',
       detail: `
@@ -772,7 +760,7 @@
       `
     },
     {
-      name: 'Лещ', emoji: '🐟', regions: ['center', 'siberia', 'ural', 'south', 'north'],
+      name: 'Лещ', emoji: '🐟', img: 'leshch.jpg', regions: ['center', 'siberia', 'ural', 'south', 'north'],
       biteMonths: [5,6,7,8,9,10],
       brief: 'Стайная рыба. Клюёт со дна, любит прикормку.',
       detail: `
@@ -783,7 +771,7 @@
       `
     },
     {
-      name: 'Краснопёрка', emoji: '🐟', regions: ['center', 'south', 'siberia', 'fareast'],
+      name: 'Краснопёрка', emoji: '🐟', img: 'krasnoperka.jpg', regions: ['center', 'south', 'siberia', 'fareast'],
       biteMonths: [6,7,8,9],
       brief: 'Яркая рыбка с красными плавниками. Держится у поверхности и в траве.',
       detail: `
@@ -794,7 +782,7 @@
       `
     },
     {
-      name: 'Окунь', emoji: '🐟', regions: ['center', 'siberia', 'ural', 'north', 'fareast'],
+      name: 'Окунь', emoji: '🐟', img: 'okun.jpg', regions: ['center', 'siberia', 'ural', 'north', 'fareast'],
       biteMonths: [1,2,3,4,5,6,7,8,9,10,11,12],
       brief: 'Полосатый хищник. Стайный, активен почти круглый год.',
       detail: `
@@ -805,7 +793,7 @@
       `
     },
     {
-      name: 'Ротан', emoji: '🐟', regions: ['fareast', 'siberia', 'center'],
+      name: 'Ротан', emoji: '🐟', img: 'rotan.jpg', regions: ['fareast', 'siberia', 'center'],
       biteMonths: [1,2,3,4,5,6,7,8,9,10,11,12],
       brief: 'Неприхотливый хищник. Может жить в почти любой воде.',
       detail: `
@@ -816,7 +804,7 @@
       `
     },
     {
-      name: 'Змееголов', emoji: '🐍', regions: ['fareast'],
+      name: 'Змееголов', emoji: '🐍', img: 'zmeegolov.jpg', regions: ['fareast'],
       biteMonths: [6,7,8,9],
       brief: 'Хищник с длинным телом. Обитает в тёплых водоёмах Дальнего Востока.',
       detail: `
@@ -827,7 +815,7 @@
       `
     },
     {
-      name: 'Карп', emoji: '🐟', regions: ['center', 'south', 'ural'],
+      name: 'Карп', emoji: '🐟', img: 'karp.jpg', regions: ['center', 'south', 'ural'],
       biteMonths: [5,6,7,8,9],
       brief: 'Крупная сильная рыба. Любит прикормку и тёплую воду.',
       detail: `
@@ -838,7 +826,7 @@
       `
     },
     {
-      name: 'Сазан', emoji: '🐟', regions: ['south', 'fareast', 'center'],
+      name: 'Сазан', emoji: '🐟', img: 'sazan.jpg', regions: ['south', 'fareast', 'center'],
       biteMonths: [5,6,7,8,9],
       brief: 'Дикий родственник карпа. Сильный, осторожный.',
       detail: `
@@ -849,7 +837,7 @@
       `
     },
     {
-      name: 'Белый амур', emoji: '🐟', regions: ['fareast', 'south', 'center'],
+      name: 'Белый амур', emoji: '🐟', img: 'bely-amur.jpg', regions: ['fareast', 'south', 'center'],
       biteMonths: [6,7,8],
       brief: 'Травоядная рыба. Питается водной растительностью.',
       detail: `
@@ -860,7 +848,7 @@
       `
     },
     {
-      name: 'Толстолобик', emoji: '🐟', regions: ['fareast', 'south', 'center'],
+      name: 'Толстолобик', emoji: '🐟', img: 'tolstolobik.jpg', regions: ['fareast', 'south', 'center'],
       biteMonths: [6,7,8],
       brief: 'Крупная рыба, питается фитопланктоном. Белый и пёстрый.',
       detail: `
@@ -871,7 +859,7 @@
       `
     },
     {
-      name: 'Верхогляд', emoji: '🐟', regions: ['fareast'],
+      name: 'Верхогляд', emoji: '🐟', img: 'verkhoglyad.jpg', regions: ['fareast'],
       biteMonths: [5,6,7,8,9],
       brief: 'Хищная рыба Амура. Держится у поверхности.',
       detail: `
@@ -882,7 +870,7 @@
       `
     },
     {
-      name: 'Желтощёк', emoji: '🐟', regions: ['fareast'],
+      name: 'Желтощёк', emoji: '🐟', img: 'zheltoshchek.jpg', regions: ['fareast'],
       biteMonths: [6,7,8],
       brief: '«Торпеда» Амура. Краснокнижная, в Приморье редок.',
       redBook: true,
@@ -895,7 +883,7 @@
       `
     },
     {
-      name: 'Ауха (китайский окунь)', emoji: '🐟', regions: ['fareast'],
+      name: 'Ауха (китайский окунь)', emoji: '🐟', img: 'aukha.jpg', regions: ['fareast'],
       biteMonths: [6,7,8,9],
       brief: 'Хищный окунь Амура. В Приморье под охраной.',
       redBook: true,
@@ -908,7 +896,7 @@
       `
     },
     {
-      name: 'Судак', emoji: '🐟', regions: ['center', 'south', 'ural', 'fareast'],
+      name: 'Судак', emoji: '🐟', img: 'sudak.jpg', regions: ['center', 'south', 'ural', 'fareast'],
       biteMonths: [5,6,7,8,9,10,11],
       brief: 'Хищник крупных рек и водохранилищ. Держится на глубине.',
       detail: `
@@ -919,7 +907,7 @@
       `
     },
     {
-      name: 'Налим', emoji: '🐟', regions: ['siberia', 'ural', 'north', 'fareast', 'center'],
+      name: 'Налим', emoji: '🐟', img: 'nalim.jpg', regions: ['siberia', 'ural', 'north', 'fareast', 'center'],
       biteMonths: [1,2,3,10,11,12],
       brief: 'Холодноводный хищник. Активен зимой и в межсезонье.',
       detail: `
@@ -930,7 +918,7 @@
       `
     },
     {
-      name: 'Ленок', emoji: '🐟', regions: ['siberia', 'fareast'],
+      name: 'Ленок', emoji: '🐟', img: 'lenok.jpg', regions: ['siberia', 'fareast'],
       biteMonths: [5,6,7,8,9,10],
       brief: 'Главный трофей горных рек Сибири и Дальнего Востока.',
       detail: `
@@ -941,7 +929,7 @@
       `
     },
     {
-      name: 'Хариус', emoji: '🐟', regions: ['siberia', 'ural', 'north', 'fareast'],
+      name: 'Хариус', emoji: '🐟', img: 'kharius.jpg', regions: ['siberia', 'ural', 'north', 'fareast'],
       biteMonths: [5,6,7,8,9,10],
       brief: 'Красивая рыба чистых холодных рек. Желтопятнистый на Дальнем Востоке.',
       detail: `
@@ -952,7 +940,7 @@
       `
     },
     {
-      name: 'Таймень', emoji: '🐟', regions: ['siberia', 'fareast'],
+      name: 'Таймень', emoji: '🐟', img: 'taimen.jpg', regions: ['siberia', 'fareast'],
       biteMonths: [6,7,8,9],
       brief: 'Крупный лосось горных рек. Краснокнижный, ловить с ограничениями.',
       redBook: true,
@@ -965,7 +953,7 @@
       `
     },
     {
-      name: 'Сима (вишнёвый лосось)', emoji: '🐟', regions: ['fareast'],
+      name: 'Сима (вишнёвый лосось)', emoji: '🐟', img: 'sima.jpg', regions: ['fareast'],
       biteMonths: [5,6,7,8,9],
       brief: 'Проходной лосось Приморья. Заходит в реки на нерест.',
       detail: `
@@ -976,7 +964,7 @@
       `
     },
     {
-      name: 'Кета', emoji: '🐟', regions: ['fareast', 'north'],
+      name: 'Кета', emoji: '🐟', img: 'keta.jpg', regions: ['fareast', 'north'],
       biteMonths: [7,8,9,10],
       brief: 'Проходной лосось. Массово заходит в реки на нерест.',
       detail: `
@@ -987,7 +975,7 @@
       `
     },
     {
-      name: 'Горбуша', emoji: '🐟', regions: ['fareast', 'north'],
+      name: 'Горбуша', emoji: '🐟', img: 'gorbusha.jpg', regions: ['fareast', 'north'],
       biteMonths: [7,8,9],
       brief: 'Проходной лосось. Массовые подходы летом.',
       detail: `
@@ -998,7 +986,7 @@
       `
     },
     {
-      name: 'Кижуч', emoji: '🐟', regions: ['fareast', 'north'],
+      name: 'Кижуч', emoji: '🐟', img: 'kizhuch.jpg', regions: ['fareast', 'north'],
       biteMonths: [8,9,10,11],
       brief: 'Проходной лосось. Заходит в реки позже кеты и горбуши.',
       detail: `
@@ -1009,7 +997,7 @@
       `
     },
     {
-      name: 'Микижа', emoji: '🐟', regions: ['fareast'],
+      name: 'Микижа', emoji: '🐟', img: 'mikizha.jpg', regions: ['fareast'],
       biteMonths: [6,7,8,9,10],
       brief: 'Радужная форель Камчатки и Дальнего Востока.',
       detail: `
@@ -1020,7 +1008,7 @@
       `
     },
     {
-      name: 'Кунджа', emoji: '🐟', regions: ['fareast'],
+      name: 'Кунджа', emoji: '🐟', img: 'kundzha.jpg', regions: ['fareast'],
       biteMonths: [6,7,8,9,10],
       brief: 'Голец. Живёт в пресной и солоноватой воде, у устьев рек.',
       detail: `
@@ -1031,7 +1019,7 @@
       `
     },
     {
-      name: 'Гольцы', emoji: '🐟', regions: ['siberia', 'fareast', 'north'],
+      name: 'Гольцы', emoji: '🐟', img: 'goltsy.jpg', regions: ['siberia', 'fareast', 'north'],
       biteMonths: [5,6,7,8,9,10],
       brief: 'Группа лососевых (кунджа, мальма, голец арктический).',
       detail: `
@@ -1042,7 +1030,7 @@
       `
     },
     {
-      name: 'Сахалинский осётр', emoji: '🐟', regions: ['fareast'],
+      name: 'Сахалинский осётр', emoji: '🐟', img: 'osetro-sakhalin.jpg', regions: ['fareast'],
       biteMonths: [6,7,8],
       brief: 'Редкий осётр. Изредка в эстуариях южного Приморья.',
       redBook: true,
@@ -1055,7 +1043,7 @@
       `
     },
     {
-      name: 'Сом Солдатова', emoji: '🐟', regions: ['fareast'],
+      name: 'Сом Солдатова', emoji: '🐟', img: 'som-soldatova.jpg', regions: ['fareast'],
       biteMonths: [6,7,8],
       brief: 'Крупный сом Амура. Может достигать метра.',
       redBook: true,
@@ -1068,7 +1056,7 @@
       `
     },
     {
-      name: 'Чёрный амур', emoji: '🐟', regions: ['fareast'],
+      name: 'Чёрный амур', emoji: '🐟', img: 'chyorny-amur.jpg', regions: ['fareast'],
       biteMonths: [6,7,8],
       brief: 'Краснокнижная рыба Амура (китайская плотва).',
       redBook: true,
@@ -1081,7 +1069,7 @@
       `
     },
     {
-      name: 'Жерех', emoji: '🐟', regions: ['center', 'south', 'ural', 'fareast'],
+      name: 'Жерех', emoji: '🐟', img: 'zherekh.jpg', regions: ['center', 'south', 'ural', 'fareast'],
       biteMonths: [5,6,7,8,9],
       brief: 'Хищник крупных рек. Бьёт малька у поверхности.',
       detail: `
@@ -1121,7 +1109,8 @@
       <div class="fish-card ${f.redBook ? 'red-book' : ''}" onclick="openFish('${f.name.replace(/'/g, "\\'")}')">
         <div class="fish-photo">
           ${f.redBook ? '<span class="red-badge">КРАСНАЯ КНИГА</span>' : ''}
-          ${f.emoji}
+          <img src="${f.img}" alt="${f.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="emoji-fallback" style="display:none;">${f.emoji}</span>
         </div>
         <div class="fish-body">
           <div class="fish-name">${f.name}</div>
@@ -1135,6 +1124,11 @@
   function openFish(name) {
     const fish = FISHES.find(f => f.name === name);
     if (!fish) return;
+    const photoBox = document.getElementById('modalFishPhoto');
+    photoBox.innerHTML = `
+      <img src="${fish.img}" alt="${fish.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <span class="emoji-fallback" style="display:none; font-size:80px;">${fish.emoji}</span>
+    `;
     document.getElementById('modalFishName').textContent = fish.name;
     document.getElementById('modalFishRegion').textContent = fish.regions.map(r => REGIONS.find(x => x.id === r)?.name || r).join(' · ');
     document.getElementById('modalFishBody').innerHTML = fish.detail;
@@ -1147,7 +1141,6 @@
     if (e.target.id === 'fishModal') closeFishModal();
   });
 
-  // Календарь клёва
   function renderCalendar() {
     const months = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
     const table = document.getElementById('biteTable');
@@ -1172,106 +1165,16 @@
   }
 
   const TECHNIQUES = [
-    {
-      title: 'Карась осенью',
-      steps: [
-        'Ищи глубину 2–4 м, илистое дно, тихие заводи.',
-        'Снасть: тонкий поводок (0.10–0.12), крючок № 12–14.',
-        'Наживка: мотыль, опарыш, бутерброд, червь.',
-        'Прикормка: минимально, без ярких ароматов.',
-        'Проводка: медленная, наживка у дна.'
-      ]
-    },
-    {
-      title: 'Карась зимой',
-      steps: [
-        'Ищи глубины, где вода теплее — 3–4 м.',
-        'Снасть: зимняя удочка с мормышкой, леска 0.08–0.10.',
-        'Наживка: мотыль, мелкий опарыш.',
-        'Игра: плавная, с паузами, у дна.',
-        'Бурь лунки веером, проверяй несколько точек.'
-      ]
-    },
-    {
-      title: 'Чебак (сибирская плотва)',
-      steps: [
-        'Держись течения и стай — ищи перепады глубин.',
-        'Снасть: поплавочная удочка или фидер, леска 0.12–0.14.',
-        'Наживка: мотыль, опарыш, тесто, перловка.',
-        'Прикормка: мелкая, с сухарём и мотылём.',
-        'Зимой — мормышка, игра мелкая, у дна.'
-      ]
-    },
-    {
-      title: 'Щука осенью',
-      steps: [
-        'Ищи глубины 3–6 м, коряжник, бровки.',
-        'Снасть: спиннинг с блёснами или воблерами.',
-        'Проводка: резкая, с паузами, вдоль травы и коряг.',
-        'Лучшее время: утро и вечер, пасмурная погода.',
-        'Живцовая снасть — на крупную щуку.'
-      ]
-    },
-    {
-      title: 'Лещ на фидер',
-      steps: [
-        'Найди яму или бровку, глубину 3–5 м.',
-        'Снасть: фидер, кормушка, поводок 0.12–0.14.',
-        'Прикормка: плотная, с перловкой и кукурузой.',
-        'Наживка: червь, опарыш, мотыль, кукуруза.',
-        'Поклёвка — осторожная, подсекай мягко.'
-      ]
-    },
-    {
-      title: 'Ленок на горной реке',
-      steps: [
-        'Ищи ямы и перекаты в горных реках (Бикин, Большая Уссурка).',
-        'Снасть: лёгкий спиннинг, леска 0.16–0.20.',
-        'Приманки: мелкие блёсны, воблеры 3–5 см, силикон.',
-        'Проводка: вдоль струи, апстрим или поперёк.',
-        'Отпускай рыбу, если не в планах съесть — сохранишь популяцию.'
-      ]
-    },
-    {
-      title: 'Хариус нахлыстом',
-      steps: [
-        'Ищи перекаты и быстрины — Урал, Обь, Енисей, реки Камчатки.',
-        'Снасть: нахлыст (класс 3–5) или ультралайт спиннинг.',
-        'Приманки: сухие и мокрые мухи, нимфы, мелкие блёсны.',
-        'Проводка: свободный дрейф мушки по течению.',
-        'Лучшее время — утро и вечер.'
-      ]
-    },
-    {
-      title: 'Змееголов в траве',
-      steps: [
-        'Ищи густую траву и тёплую воду — Амур, Уссури, Ханка.',
-        'Снасть: мощный спиннинг, плетёнка 0.20+.',
-        'Приманки: лягушки, крупный силикон, воблеры.',
-        'Проводка: медленная, вдоль поверхности.',
-        'Змееголов делает «свечку» — держи леску натянутой.'
-      ]
-    },
-    {
-      title: 'Сазан на Амуре',
-      steps: [
-        'Ищи ямы и коряжник, глубину 3–6 м.',
-        'Снасть: донка или фидер, леска 0.30+.',
-        'Прикормка: каши, кукуруза, жмых.',
-        'Наживка: кукуруза, червь, ракушка.',
-        'Летом — утро и вечер; сазан осторожен.'
-      ]
-    },
-    {
-      title: 'Судак на джиг',
-      steps: [
-        'Ищи бровки и ямы — Волга, Ока, Дон, Куйбышевское вдхр.',
-        'Снасть: спиннинг с джиг-головкой 10–30 г.',
-        'Приманки: виброхвосты, твистеры 7–12 см.',
-        'Проводка: ступенчатая, с паузами у дна.',
-        'Лучшее время: зори, пасмурная погода.'
-      ]
-    },
+    { title: 'Карась осенью', steps: ['Ищи глубину 2–4 м, илистое дно, тихие заводи.','Снасть: тонкий поводок (0.10–0.12), крючок № 12–14.','Наживка: мотыль, опарыш, бутерброд, червь.','Прикормка: минимально, без ярких ароматов.','Проводка: медленная, наживка у дна.'] },
+    { title: 'Карась зимой', steps: ['Ищи глубины, где вода теплее — 3–4 м.','Снасть: зимняя удочка с мормышкой, леска 0.08–0.10.','Наживка: мотыль, мелкий опарыш.','Игра: плавная, с паузами, у дна.','Бурь лунки веером, проверяй несколько точек.'] },
+    { title: 'Чебак (сибирская плотва)', steps: ['Держись течения и стай — ищи перепады глубин.','Снасть: поплавочная удочка или фидер, леска 0.12–0.14.','Наживка: мотыль, опарыш, тесто, перловка.','Прикормка: мелкая, с сухарём и мотылём.','Зимой — мормышка, игра мелкая, у дна.'] },
+    { title: 'Щука осенью', steps: ['Ищи глубины 3–6 м, коряжник, бровки.','Снасть: спиннинг с блёснами или воблерами.','Проводка: резкая, с паузами, вдоль травы и коряг.','Лучшее время: утро и вечер, пасмурная погода.','Живцовая снасть — на крупную щуку.'] },
+    { title: 'Лещ на фидер', steps: ['Найди яму или бровку, глубину 3–5 м.','Снасть: фидер, кормушка, поводок 0.12–0.14.','Прикормка: плотная, с перловкой и кукурузой.','Наживка: червь, опарыш, мотыль, кукуруза.','Поклёвка — осторожная, подсекай мягко.'] },
+    { title: 'Ленок на горной реке', steps: ['Ищи ямы и перекаты в горных реках (Бикин, Большая Уссурка).','Снасть: лёгкий спиннинг, леска 0.16–0.20.','Приманки: мелкие блёсны, воблеры 3–5 см, силикон.','Проводка: вдоль струи, апстрим или поперёк.','Отпускай рыбу, если не в планах съесть — сохранишь популяцию.'] },
+    { title: 'Хариус нахлыстом', steps: ['Ищи перекаты и быстрины — Урал, Обь, Енисей, реки Камчатки.','Снасть: нахлыст (класс 3–5) или ультралайт спиннинг.','Приманки: сухие и мокрые мухи, нимфы, мелкие блёсны.','Проводка: свободный дрейф мушки по течению.','Лучшее время — утро и вечер.'] },
+    { title: 'Змееголов в траве', steps: ['Ищи густую траву и тёплую воду — Амур, Уссури, Ханка.','Снасть: мощный спиннинг, плетёнка 0.20+.','Приманки: лягушки, крупный силикон, воблеры.','Проводка: медленная, вдоль поверхности.','Змееголов делает «свечку» — держи леску натянутой.'] },
+    { title: 'Сазан на Амуре', steps: ['Ищи ямы и коряжник, глубину 3–6 м.','Снасть: донка или фидер, леска 0.30+.','Прикормка: каши, кукуруза, жмых.','Наживка: кукуруза, червь, ракушка.','Летом — утро и вечер; сазан осторожен.'] },
+    { title: 'Судак на джиг', steps: ['Ищи бровки и ямы — Волга, Ока, Дон, Куйбышевское вдхр.','Снасть: спиннинг с джиг-головкой 10–30 г.','Приманки: виброхвосты, твистеры 7–12 см.','Проводка: ступенчатая, с паузами у дна.','Лучшее время: зори, пасмурная погода.'] },
   ];
 
   function renderTechniques() {
@@ -1285,45 +1188,10 @@
   }
 
   const RULES = [
-    {
-      title: 'Общие правила',
-      items: [
-        'Ловить можно только в разрешённых местах и в сезон.',
-        'Соблюдай минимальный размер рыбы — мелкую отпускай.',
-        'Суточная норма — обычно 5 кг на человека (уточняй по региону).',
-        'Не оставляй мусор — уноси всё с собой.',
-        'Не лови в нерестовых зонах и на нерестовых участках.'
-      ]
-    },
-    {
-      title: 'Запрещённые снасти',
-      items: [
-        'Электроудочки, взрывчатка, сети (без лицензии).',
-        'Колющие орудия, огнестрел — запрещены.',
-        'Ловля «на дорожку» с мотором в некоторых водоёмах ограничена.',
-        'Самоловные крючковые снасти — запрещены.'
-      ]
-    },
-    {
-      title: 'Краснокнижные рыбы',
-      items: [
-        'Таймень, сахалинский осётр, сом Солдатова, чёрный амур, желтощёк — не ловить!',
-        'Ауха (китайский окунь) — в Приморье под охраной.',
-        'Если случайно поймал — аккуратно отпусти.',
-        'За добычу краснокнижных — штраф и уголовная ответственность.'
-      ],
-      warning: true
-    },
-    {
-      title: 'Нерестовые запреты',
-      items: [
-        'Весной (апрель–июнь) — нерестовый запрет на большинстве водоёмов.',
-        'Осенью — ограничения на лососёвых (кета, горбуша, сима).',
-        'Точные даты и участки — уточняй в местных правилах рыболовства.',
-        'В запрет можно ловить с берега поплавочной удочкой (не везде).'
-      ],
-      warning: true
-    },
+    { title: 'Общие правила', items: ['Ловить можно только в разрешённых местах и в сезон.','Соблюдай минимальный размер рыбы — мелкую отпускай.','Суточная норма — обычно 5 кг на человека (уточняй по региону).','Не оставляй мусор — уноси всё с собой.','Не лови в нерестовых зонах и на нерестовых участках.'] },
+    { title: 'Запрещённые снасти', items: ['Электроудочки, взрывчатка, сети (без лицензии).','Колющие орудия, огнестрел — запрещены.','Ловля «на дорожку» с мотором в некоторых водоёмах ограничена.','Самоловные крючковые снасти — запрещены.'] },
+    { title: 'Краснокнижные рыбы', items: ['Таймень, сахалинский осётр, сом Солдатова, чёрный амур, желтощёк — не ловить!','Ауха (китайский окунь) — в Приморье под охраной.','Если случайно поймал — аккуратно отпусти.','За добычу краснокнижных — штраф и уголовная ответственность.'], warning: true },
+    { title: 'Нерестовые запреты', items: ['Весной (апрель–июнь) — нерестовый запрет на большинстве водоёмов.','Осенью — ограничения на лососёвых (кета, горбуша, сима).','Точные даты и участки — уточняй в местных правилах рыболовства.','В запрет можно ловить с берега поплавочной удочкой (не везде).'], warning: true },
   ];
 
   function renderRules() {
