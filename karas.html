@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карась — Заметки рыбака</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="./index.html" class="brand">
+      <div class="brand-badge">🎣</div>
+      <div class="brand-name">Заметки <span>рыбака</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="./index.html">Главная</a>
+      <a href="./fishes.html">Рыбы</a>
+      <a href="./techniques.html">Техники</a>
+      <a href="./calendar.html">Календарь</a>
+      <a href="./map.html">Карта</a>
+      <a href="./catch.html">Улов</a>
+      <a href="./weather.html">Погода</a>
+      <a href="./bot.html">Бот</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <div style="margin-bottom:20px;">
+      <a href="./fishes.html" class="btn btn-outline">← Все рыбы</a>
+    </div>
+
+    <div class="card" style="max-width:760px;margin:0 auto;">
+      <div style="width:100%;height:260px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg, rgba(42,127,143,0.4), rgba(106,176,76,0.2));display:grid;place-items:center;margin-bottom:20px;">
+        <img src="karas.jpg" alt="Карась" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span style="font-size:80px;display:none;">🐟</span>
+      </div>
+
+      <h1 style="font-family:'Marck Script',cursive;font-size:46px;margin-bottom:8px;">Карась</h1>
+      <div style="color:var(--leaf);font-size:13px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:20px;">
+        Центр · Сибирь · Урал · Юг
+      </div>
+
+      <p style="color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:14px;">
+        Золотистый и серебряный карась. Неприхотлив, любит илистые водоёмы.
+      </p>
+
+      <h2 style="font-family:'Marck Script',cursive;font-size:28px;margin:22px 0 10px;">Водоёмы</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:14px;">
+        Пруды, озёра, тихие заводи рек, карьеры — по всей России. Популярные: Волга (заводи), Ока, Днепр, Обь, Енисей (заливы), озёра Карелии, Подмосковья.
+      </p>
+
+      <h2 style="font-family:'Marck Script',cursive;font-size:28px;margin:22px 0 10px;">Когда</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:14px;">
+        Активно клюёт с мая по октябрь. Осенью — на глубине, зимой — со дна, вяло.
+      </p>
+
+      <h2 style="font-family:'Marck Script',cursive;font-size:28px;margin:22px 0 10px;">На что</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:14px;">
+        Червь, опарыш, кукуруза, перловка, хлеб, тесто, мотыль.
+      </p>
+
+      <h2 style="font-family:'Marck Script',cursive;font-size:28px;margin:22px 0 10px;">Техника</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.6;">
+        Поплавочная удочка, донка, фидер. Осенью — поводок тоньше, крючок меньше, насадка — мотыль или бутерброд.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>© <span id="year"></span> Заметки рыбака</div>
+    <div><a href="./index.html">На главную</a></div>
+  </div>
+</footer>
+
+<script src="./common.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
