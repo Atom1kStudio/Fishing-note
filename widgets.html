@@ -46,6 +46,7 @@
 </footer>
 
 <script src="./common.js"></script>
+<script src="./auth.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -60,7 +61,7 @@
     { id: 'rules', title: 'Правила' },
   ];
 
-  const KEY = 'rybalka_widgets_v1';
+  const KEY = userKey('rybalka_widgets_v1');
   function loadWidgets() {
     try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
   }

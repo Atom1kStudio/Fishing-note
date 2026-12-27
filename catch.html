@@ -73,10 +73,11 @@
 </footer>
 
 <script src="./common.js"></script>
+<script src="./auth.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  const CATCH_KEY = 'rybalka_catch_v1';
+  const CATCH_KEY = userKey('rybalka_catch_v1');
   function loadCatch() { try { return JSON.parse(localStorage.getItem(CATCH_KEY) || '[]'); } catch { return []; } }
   function saveCatch(list) { localStorage.setItem(CATCH_KEY, JSON.stringify(list)); }
 

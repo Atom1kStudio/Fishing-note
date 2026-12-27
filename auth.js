@@ -1,4 +1,3 @@
-// Простая локальная авторизация (хранится в localStorage)
 const AUTH_USERS_KEY = 'rybalka_users_v1';
 const AUTH_CURRENT_KEY = 'rybalka_current_user_v1';
 
@@ -15,9 +14,7 @@ function setCurrentUser(name) {
   if (name) localStorage.setItem(AUTH_CURRENT_KEY, name);
   else localStorage.removeItem(AUTH_CURRENT_KEY);
 }
-
 function hashPassword(pwd) {
-  // Простой хеш (не криптостойкий, но лучше, чем открытый текст)
   let hash = 0;
   for (let i = 0; i < pwd.length; i++) {
     const chr = pwd.charCodeAt(i);
@@ -26,7 +23,6 @@ function hashPassword(pwd) {
   }
   return 'h' + Math.abs(hash);
 }
-
 function registerUser(name, pwd) {
   name = name.trim();
   if (!name || !pwd) return { ok: false, error: 'Заполни имя и пароль' };
@@ -39,7 +35,6 @@ function registerUser(name, pwd) {
   setCurrentUser(name);
   return { ok: true };
 }
-
 function loginUser(name, pwd) {
   name = name.trim();
   const users = loadUsers();
@@ -48,48 +43,30 @@ function loginUser(name, pwd) {
   setCurrentUser(name);
   return { ok: true };
 }
-
-function logoutUser() {
-  setCurrentUser(null);
-}
-
-// Ключ хранилища с привязкой к пользователю
+function logoutUser() { setCurrentUser(null); }
 function userKey(baseKey) {
   const u = getCurrentUser();
   return u ? `${baseKey}__${u}` : baseKey;
 }
-
-// Обновляет шапку: имя + кнопка выйти
 function renderAuthHeader() {
   const nav = document.querySelector('.nav');
   if (!nav) return;
-
-  // Убираем старую кнопку, если есть
   const old = document.getElementById('authNavBox');
   if (old) old.remove();
-
   const box = document.createElement('div');
   box.id = 'authNavBox';
   box.style.cssText = 'display:flex;align-items:center;gap:10px;';
-
   const u = getCurrentUser();
   if (u) {
-    box.innerHTML = `
-      <span style="font-size:13px;color:var(--muted);">👤 ${u}</span>
-      <button class="btn btn-outline" style="padding:7px 12px;font-size:13px;" onclick="doLogout()">Выйти</button>
-    `;
+    box.innerHTML = `<span style="font-size:13px;color:var(--muted);">👤 ${u}</span>
+      <button class="btn btn-outline" style="padding:7px 12px;font-size:13px;" onclick="doLogout()">Выйти</button>`;
   } else {
-    box.innerHTML = `
-      <a href="./login.html" class="btn btn-outline" style="padding:7px 12px;font-size:13px;">Войти</a>
-    `;
+    box.innerHTML = `<a href="./login.html" class="btn btn-outline" style="padding:7px 12px;font-size:13px;">Войти</a>`;
   }
   nav.appendChild(box);
 }
-
 function doLogout() {
   logoutUser();
   location.href = './index.html';
 }
-
-// Автозапуск при загрузке страницы
 window.addEventListener('DOMContentLoaded', renderAuthHeader);

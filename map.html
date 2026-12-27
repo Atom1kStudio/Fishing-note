@@ -99,11 +99,12 @@
 </footer>
 
 <script src="./common.js"></script>
+<script src="./auth.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
   let map, markersLayer, tempMarker = null;
-  const SPOTS_KEY = 'rybalka_spots_v1';
+  const SPOTS_KEY = userKey('rybalka_spots_v1');
   function loadSpots() { try { return JSON.parse(localStorage.getItem(SPOTS_KEY) || '[]'); } catch { return []; } }
   function saveSpots(list) { localStorage.setItem(SPOTS_KEY, JSON.stringify(list)); }
 
